@@ -224,33 +224,9 @@ function render() {
   };
 }
 document.getElementById("edit").onclick = () => { editing = false; unlocked = false; render(); };
-document.getElementById("brand").onclick = () => {
-  const now = Date.now();
-  taps = now - tapAt < 1500 ? taps + 1 : 1;
-  tapAt = now;
-  if (taps < 8) return;
-  taps = 0;
-  const old = document.getElementById("gate");
-  if (old) old.remove();
-  const gate = document.createElement("form");
-  gate.id = "gate";
-  gate.className = "sheet";
-  gate.innerHTML = '<div class="bar"><button type="button" id="gate-x">關閉</button></div><label>密碼<input id="pw" type="password" autocomplete="off"></label><p class="note" id="gate-note"></p><button class="add" type="submit">進入</button>';
-  document.body.appendChild(gate);
-  document.getElementById("gate-x").onclick = () => gate.remove();
-  document.getElementById("pw").focus();
-  gate.onsubmit = (event) => {
-    event.preventDefault();
-    if (document.getElementById("pw").value === "aeuniverse22") {
-      unlocked = true;
-      editing = true;
-      gate.remove();
-      render();
-    } else {
-      document.getElementById("gate-note").textContent = "不對";
-    }
-  };
-};
+// 2026-11-28 安全修正：線上編輯入口已停用，前端不再存放任何密碼。
+// 原本的編輯只寫入訪客自己瀏覽器的 localStorage，不會改到伺服器資料。
+// 若日後需要線上編輯，改為伺服器端 API 讀取環境變數驗證。
 document.getElementById("add").onclick = () => document.getElementById("file").click();
 async function take(file, kind) {
   const src = await shrink(file);
